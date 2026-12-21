@@ -80,6 +80,8 @@ jobs:
         shell: bash
         run: |
           if [ -f build/export.log ]; then
+            encoded=$(base64 -w0 build/export.log)
+            echo "::error title=Full Godot export log::$encoded"
             # Surface concise actionable diagnostics rather than verbose engine startup/shutdown noise.
             grep -Ei 'ERROR|WARN|failed|template|Android|SDK|Gradle|sign|keystore' build/export.log | tail -n 20 | while IFS= read -r line; do
               line=${line//'%'/'%25'}

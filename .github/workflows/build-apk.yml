@@ -82,10 +82,22 @@ jobs:
         shell: bash
         run: |
           mkdir -p build
+          set +e
           godot --headless --verbose --path . --quit-after 5 2>&1 | tee build/runtime-smoke.log
+          result=${PIPESTATUS[0]}
+          set -e
           if grep -E 'SCRIPT ERROR|Parse Error|Failed to load script' build/runtime-smoke.log; then
             echo "Main scene reported script errors during startup."
             exit 1
+          fi
+          exit "$result"
+      - name: Surface startup smoke-test diagnostics
+        if: failure()
+        shell: bash
+        run: |
+          if [ -f build/runtime-smoke.log ]; then
+            encoded=$(base64 -w0 build/runtime-smoke.log)
+            echo "::error title=Full Godot startup log::$encoded"
           fi
       - name: Export signed Android APK (verbose diagnostics)
         id: android_export
@@ -121,6 +133,7 @@ jobs:
           path: |
             build/PROJECT_ABYSS_NATIVE.apk
             build/export.log
+            build/runtime-smoke.log
           if-no-files-found: warn
           retention-days: 30
       - name: Upload APK to draft GitHub Release

@@ -1,4 +1,4 @@
-name: Build PROJECT ABYSS Android APK
+name: Build GRAVITY ZERO Android APK
 on:
   push:
     branches: ["**"]
@@ -49,18 +49,12 @@ jobs:
           export/android/java_sdk_path = "${JAVA_HOME}"
           EOF
           cat "$HOME/.config/godot/editor_settings-4.3.tres"
-      - name: Prepare CC0 material library (optional, procedural fallback is built in)
-        shell: bash
-        run: |
-          mkdir -p assets/textures
-          # Poly Haven is CC0. Network failures are intentionally non-fatal; game has native procedural PBR materials.
-          curl -fL --retry 2 --max-time 20 'https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/metal_rusted/metal_rusted_diff_2k.jpg' -o assets/textures/rusted_metal.jpg || true
       - name: Create release signing keystore
         env:
           KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
         run: |
           PASS="${KS_PASS:-abyss-build-$(git rev-parse --short HEAD)}"
-          keytool -genkeypair -v -keystore release.keystore -storepass "$PASS" -keypass "$PASS" -alias abyss -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Project Abyss, OU=Game, O=Independent, L=Oujda, ST=Oriental, C=MA"
+          keytool -genkeypair -v -keystore release.keystore -storepass "$PASS" -keypass "$PASS" -alias abyss -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Gravity Zero, OU=Game, O=Independent, L=Oujda, ST=Oriental, C=MA"
           echo "ANDROID_KEYSTORE_PASSWORD=$PASS" >> "$GITHUB_ENV"
       - name: Install Godot Android Gradle build template
         shell: bash
@@ -106,7 +100,7 @@ jobs:
           sed -i "s|\${ANDROID_KEYSTORE_PASSWORD}|${ANDROID_KEYSTORE_PASSWORD}|g" export_presets.cfg
           mkdir -p build
           set +e
-          godot --headless --verbose --path . --export-release "Android" build/PROJECT_ABYSS_NATIVE.apk 2>&1 | tee build/export.log
+          godot --headless --verbose --path . --export-release "Android" build/GRAVITY_ZERO.apk 2>&1 | tee build/export.log
           result=${PIPESTATUS[0]}
           set -e
           exit "$result"
@@ -129,9 +123,9 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: PROJECT_ABYSS_BUILD_OUTPUT
+          name: GRAVITY_ZERO_ANDROID_BUILD
           path: |
-            build/PROJECT_ABYSS_NATIVE.apk
+            build/GRAVITY_ZERO.apk
             build/export.log
             build/runtime-smoke.log
           if-no-files-found: warn
@@ -140,8 +134,8 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
-          files: build/PROJECT_ABYSS_NATIVE.apk
-          name: PROJECT ABYSS Android ${{ github.ref_name }}
+          files: build/GRAVITY_ZERO.apk
+          name: GRAVITY ZERO Android ${{ github.ref_name }}
           draft: true
           generate_release_notes: true
       - name: Publish APK release after asset upload

@@ -80,8 +80,8 @@ jobs:
         shell: bash
         run: |
           if [ -f build/export.log ]; then
-            # Keep within the per-check annotation cap and surface the actual failure lines.
-            tail -n 10 build/export.log | while IFS= read -r line; do
+            # Surface concise actionable diagnostics rather than verbose engine startup/shutdown noise.
+            grep -Ei 'ERROR|WARN|failed|template|Android|SDK|Gradle|sign|keystore' build/export.log | tail -n 20 | while IFS= read -r line; do
               line=${line//'%'/'%25'}
               line=${line//$'\r'/'%0D'}
               line=${line//$'\n'/'%0A'}

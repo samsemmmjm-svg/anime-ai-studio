@@ -198,7 +198,7 @@ func _build_world() -> void:
 			for row in 2:
 				for b in 9:
 					var z := -float(b) * 12.0 - rng.randf_range(0, 9)
-					var x := side * (17.0 + float(row) * 17.0 + rng.randf_range(0, 7))
+					var x: float = float(side) * (17.0 + float(row) * 17.0 + rng.randf_range(0, 7))
 					var w := rng.randf_range(5.5, 10.0)
 					var d := rng.randf_range(6.0, 11.0)
 					var h := (

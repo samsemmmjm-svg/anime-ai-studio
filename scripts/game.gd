@@ -12,6 +12,7 @@ var subtitle: Label
 var prompt: Label
 var menu: Control
 var hud: Control
+var ui_layer: CanvasLayer
 var joy_origin := Vector2.ZERO
 var joy_vector := Vector2.ZERO
 var touch_look := -1
@@ -191,6 +192,7 @@ func _build_player() -> void:
 	camera = Camera3D.new()
 	camera.position = Vector3(0,0.62,0)
 	camera.fov = 78
+	camera.current = true
 	player.add_child(camera)
 	flashlight = SpotLight3D.new()
 	flashlight.position = Vector3.ZERO
@@ -222,9 +224,14 @@ func _build_monster() -> void:
 	monster.visible = false
 
 func _build_ui() -> void:
+	ui_layer = CanvasLayer.new()
+	ui_layer.name = "HUDLayer"
+	ui_layer.layer = 10
+	add_child(ui_layer)
 	hud = Control.new()
+	hud.name = "HUD"
 	hud.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	add_child(hud)
+	ui_layer.add_child(hud)
 	objective = _label(hud,Vector2(24,18),Vector2(650,40),"OBJECTIVE  //  Find a way out")
 	objective.add_theme_font_size_override("font_size",20)
 	subtitle = _label(hud,Vector2(0,500),Vector2(1280,80),"")
@@ -246,7 +253,7 @@ func _build_ui() -> void:
 	menu = Control.new()
 	menu.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	menu.mouse_filter = Control.MOUSE_FILTER_STOP
-	add_child(menu)
+	ui_layer.add_child(menu)
 
 func _label(parent: Control, pos: Vector2, size: Vector2, text: String) -> Label:
 	var l := Label.new()

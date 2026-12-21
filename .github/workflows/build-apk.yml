@@ -78,6 +78,15 @@ jobs:
           printf '%s\n' '4.3.stable' > android/.build_version
       - name: Import and validate Godot project
         run: godot --headless --editor --path . --import --quit
+      - name: Smoke-test main scene in headless Godot
+        shell: bash
+        run: |
+          mkdir -p build
+          godot --headless --verbose --path . --quit-after 5 2>&1 | tee build/runtime-smoke.log
+          if grep -E 'SCRIPT ERROR|Parse Error|Failed to load script' build/runtime-smoke.log; then
+            echo "Main scene reported script errors during startup."
+            exit 1
+          fi
       - name: Export signed Android APK (verbose diagnostics)
         id: android_export
         shell: bash

@@ -37,6 +37,18 @@ jobs:
           echo "${ANDROID_HOME:-/usr/local/lib/android/sdk}/platform-tools" >> "$GITHUB_PATH"
           ls "${ANDROID_HOME:-/usr/local/lib/android/sdk}/platforms/android-34"
           ls "${ANDROID_HOME:-/usr/local/lib/android/sdk}/build-tools/34.0.0"
+      - name: Configure Godot Android and Java SDK paths
+        shell: bash
+        run: |
+          mkdir -p "$HOME/.config/godot"
+          cat > "$HOME/.config/godot/editor_settings-4.3.tres" <<EOF
+          [gd_resource type="EditorSettings" format=3]
+
+          [resource]
+          export/android/android_sdk_path = "${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          export/android/java_sdk_path = "${JAVA_HOME}"
+          EOF
+          cat "$HOME/.config/godot/editor_settings-4.3.tres"
       - name: Prepare CC0 material library (optional, procedural fallback is built in)
         shell: bash
         run: |

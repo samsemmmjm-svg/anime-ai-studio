@@ -1,12 +1,14 @@
-# PROJECT ABYSS
+# GRAVITY ZERO — NEON DESCENT
 
-Native Godot 4.3 first-person underwater survival-horror project. Built for Android using the Mobile-compatible GL Compatibility renderer (no web runtime).
+Native Godot 4 mobile arcade-racing vertical slice. The main project is the Godot app (`project.godot`); it is not a WebView wrapper. Android export is configured in `export_presets.cfg` and the repository workflow builds a native APK.
 
-## Run locally
-Install Godot 4.3, open this folder, and run `scenes/main.tscn`. Desktop controls: WASD, mouse, E interact, F flashlight, Shift sprint, C crouch, Esc pause. Android uses landscape touch-look, movement touch zone, and on-screen actions.
+## Run
+Open this folder with Godot 4.3, press Play, then tap **START DESCENT**. Set the launch scene to `scenes/main.tscn` if needed.
 
-## Android build
-The GitHub Actions workflow `.github/workflows/build-apk.yml` imports the project, installs Android API 34/build tools and Godot 4.3 export templates, then produces `build/PROJECT_ABYSS_NATIVE.apk`. Every workflow run uploads the APK artifact. Push a version tag (`v1.0.0` for example) to publish it as a GitHub Release asset. For a stable private signing identity set repository secret `ANDROID_KEYSTORE_PASSWORD`; absent that secret, CI creates a temporary key (not suitable for updating an existing Play Store install).
+## Phone controls
+Landscape orientation. Left thumb drag steers; right-side **THRUST**, **BRAKE**, **BOOST**, and **DRIFT** buttons are pressure-sensitive. Tap the pause control at the top right. Desktop keys remain available for development: WASD/arrows steer and accelerate/brake, Shift boosts, Space drifts, Escape pauses, C cycles camera.
 
-## Notes
-Materials and geometry are generated procedurally at runtime, so missing CC0 texture downloads never block the build. Optional downloaded texture assets are kept in `assets/textures/`. This is a playable vertical-slice foundation: connected station compartments, mobile controls, environmental horror event, stalking AI, hide interactions, collectible logs, generator objective, escape ending, and pause/death/victory flows.
+## Current vertical slice
+Procedural multilayer night skyline, recycled elevated highway modules, custom tapered racer and twin plasma engines, animated rain, cinematic chase camera, speed/boost/integrity HUD and Android touch controls. This is a playable first slice—not a claim of AAA completion. Traffic, impact-based damage, audio and sustained device performance validation remain follow-up work.
+
+See `docs/ROADMAP.md`, `docs/ART_DIRECTION.md`, `docs/ARCHITECTURE.md`, and `docs/TESTING.md`. Build and test logs run in GitHub Actions; Godot is not installed locally in this environment, so local visual/device verification is not available.

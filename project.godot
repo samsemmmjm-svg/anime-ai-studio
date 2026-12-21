@@ -1,24 +1,26 @@
-; PROJECT ABYSS — Godot 4.3 native Android horror prototype
+; GRAVITY ZERO — NEON DESCENT | Native Godot 4 Android arcade racer
 config_version=5
 
 [application]
-config/name="PROJECT ABYSS"
+config/name="GRAVITY ZERO — NEON DESCENT"
 run/main_scene="res://scenes/main.tscn"
 config/features=PackedStringArray("4.3", "GL Compatibility")
-config/description="Abyssal station survival horror"
+config/description="Native mobile anti-gravity night racer"
 
 [display]
 window/size/viewport_width=1280
 window/size/viewport_height=720
+window/size/window_width_override=1280
+window/size/window_height_override=720
 window/handheld/orientation=0
 window/stretch/mode="canvas_items"
 
 [rendering]
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
-environment/defaults/default_clear_color=Color(0.008, 0.025, 0.045, 1)
-textures/default_filters/use_nearest_mipmap_filter=false
+environment/defaults/default_clear_color=Color(0.008, 0.02, 0.045, 1)
 textures/vram_compression/import_etc2_astc=true
+textures/default_filters/use_nearest_mipmap_filter=false
 
 [input]
 move_forward={"deadzone":0.2,"events":[{"type":"InputEventKey","physical_keycode":87}]}

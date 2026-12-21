@@ -74,6 +74,8 @@ jobs:
           echo "Installed project Android template files:"
           find android/build -maxdepth 3 -type f | head -40
           test -f android/build/build.gradle || { echo "android_source.zip did not provide android/build/build.gradle"; exit 1; }
+          touch android/build/.gdignore
+          printf '%s\n' '4.3.stable' > android/.build_version
       - name: Import and validate Godot project
         run: godot --headless --editor --path . --import --quit
       - name: Export signed Android APK (verbose diagnostics)

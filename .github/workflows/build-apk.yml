@@ -51,7 +51,16 @@ jobs:
           keytool -genkeypair -v -keystore release.keystore -storepass "$PASS" -keypass "$PASS" -alias abyss -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Project Abyss, OU=Game, O=Independent, L=Oujda, ST=Oriental, C=MA"
           echo "ANDROID_KEYSTORE_PASSWORD=$PASS" >> "$GITHUB_ENV"
       - name: Install Godot Android Gradle build template
-        run: godot --headless --editor --path . --install-android-build-template --quit
+        shell: bash
+        run: |
+          godot --headless --editor --path . --install-android-build-template --quit
+          TEMPLATE="$HOME/.local/share/godot/export_templates/4.3.stable/android_source.zip"
+          test -f "$TEMPLATE" || { echo "Missing android_source.zip export template"; exit 1; }
+          mkdir -p android
+          unzip -oq "$TEMPLATE" -d android
+          echo "Installed project Android template files:"
+          find android -maxdepth 3 -type f | head -30
+          test -d android/build || { echo "Android build template extraction did not produce android/build"; exit 1; }
       - name: Import and validate Godot project
         run: godot --headless --editor --path . --import --quit
       - name: Export signed Android APK (verbose diagnostics)

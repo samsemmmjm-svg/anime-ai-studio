@@ -56,21 +56,12 @@ jobs:
           godot --headless --editor --path . --install-android-build-template --quit
           TEMPLATE="$HOME/.local/share/godot/export_templates/4.3.stable/android_source.zip"
           test -f "$TEMPLATE" || { echo "Missing android_source.zip export template"; exit 1; }
-          mkdir -p android /tmp/abyss-android-template
-          unzip -oq "$TEMPLATE" -d /tmp/abyss-android-template
-          echo "Android source archive layout:"
-          find /tmp/abyss-android-template -maxdepth 4 -type f | head -50
-          if [ -d /tmp/abyss-android-template/android/build ]; then
-            cp -a /tmp/abyss-android-template/android/. android/
-          elif [ -d /tmp/abyss-android-template/build ]; then
-            cp -a /tmp/abyss-android-template/. android/
-          else
-            echo "Could not find build/ at archive root or under android/"
-            exit 1
-          fi
+          mkdir -p android/build
+          # android_source.zip contains the contents of android/build itself (res/, src/, build.gradle, etc.).
+          unzip -oq "$TEMPLATE" -d android/build
           echo "Installed project Android template files:"
-          find android -maxdepth 3 -type f | head -30
-          test -d android/build || { echo "Android build template extraction did not produce android/build"; exit 1; }
+          find android/build -maxdepth 3 -type f | head -40
+          test -f android/build/build.gradle || { echo "android_source.zip did not provide android/build/build.gradle"; exit 1; }
       - name: Import and validate Godot project
         run: godot --headless --editor --path . --import --quit
       - name: Export signed Android APK (verbose diagnostics)

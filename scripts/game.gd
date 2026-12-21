@@ -451,7 +451,7 @@ func _update_monster(delta: float) -> void:
 	var distance := monster.global_position.distance_to(player.global_position)
 	var player_room := int(player.global_position.x/18)
 	var monster_room := int(monster.global_position.x/18)
-	var sees_player := distance < 19 and abs(player.global_position.z-monster.global_position.z) < 11
+	var sees_player: bool = distance < 19.0 and absf(player.global_position.z - monster.global_position.z) < 11.0
 	if sees_player and (flashlight.visible or Input.is_action_pressed("sprint")) and not hidden: monster_state = "CHASE"
 	elif sees_player and monster_state == "PATROL": monster_state = "INVESTIGATE"
 	elif monster_timer > 8: monster_state = "SEARCH" if monster_state == "CHASE" else "PATROL"; monster_timer = 0

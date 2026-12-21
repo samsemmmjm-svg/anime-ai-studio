@@ -65,6 +65,7 @@ jobs:
       - name: Import and validate Godot project
         run: godot --headless --editor --path . --import --quit
       - name: Export signed Android APK (verbose diagnostics)
+        id: android_export
         shell: bash
         run: |
           sed -i "s|\${ANDROID_KEYSTORE_PASSWORD}|${ANDROID_KEYSTORE_PASSWORD}|g" export_presets.cfg
@@ -74,6 +75,18 @@ jobs:
           result=${PIPESTATUS[0]}
           set -e
           exit "$result"
+      - name: Surface Godot export diagnostics in check annotations
+        if: failure()
+        shell: bash
+        run: |
+          if [ -f build/export.log ]; then
+            while IFS= read -r line; do
+              line=${line//'%'/'%25'}
+              line=${line//$'\r'/'%0D'}
+              line=${line//$'\n'/'%0A'}
+              echo "::error title=Godot Android export::$line"
+            done < build/export.log
+          fi
       - name: Upload APK and export diagnostics
         if: always()
         uses: actions/upload-artifact@v4
